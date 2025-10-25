@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officers | Lourdes College Student Government</title>
+  <style>
+    :root {
+      --pink: #F849A3;
+      --blue: #4A73E8;
+      --white: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    /* Banner Section */
+    .banner {
+      position: relative;
+      background: url("images/LC-Main_Facade.png") center/cover no-repeat;
+      text-align: center;
+      color: white;
+      padding: 70px 20px 90px;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 105, 180, 0.35);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .banner-content img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .banner-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      margin: 0;
+    }
+
+    /* Navigation Bar */
+    header.navbar {
+      background-color: var(--pink);
+      color: var(--white);
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn-login {
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 7px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #3659b8;
+      transform: translateY(-2px);
+    }
+
+    /* Officers Section */
+    .officers-section {
+      max-width: 1100px;
+      margin: 50px auto;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .officers-section h2 {
+      color: var(--pink);
+      font-size: 2rem;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+
+    /* President */
+    .president {
+      text-align: center;
+      width: 280px;
+      margin: 0 auto 60px;
+    }
+
+    .president img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;         /* show full image */
+      background-color: #fff;      /* clean white bg */
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 5px;
+    }
+
+    .president h3 {
+      margin: 15px 0 5px;
+      color: var(--pink);
+      font-size: 1.4rem;
+    }
+
+    .president p {
+      color: #333;
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Officer Groups */
+    .officer-group {
+      margin-bottom: 60px;
+    }
+
+    .officer-group h3 {
+      text-align: center;
+      color: var(--blue);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .officer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .officer-card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .officer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .officer-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: contain;        /* show full image */
+      background-color: #fff;     /* neutral bg */
+      padding: 5px;
+    }
+
+    .officer-info {
+      padding: 15px;
+    }
+
+    .officer-info h4 {
+      margin: 10px 0 5px;
+      color: var(--pink);
+      font-size: 1.1rem;
+    }
+
+    .officer-info p {
+      color: #333;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    footer {
+      background-color: var(--pink);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner-content">
+      <img src="images/LCSG LOGO.jpg" alt="LCSG Logo">
+      <h1>Lourdes College Student Government</h1>
+      <img src="images/LC LOGO.webp" alt="LC Logo">
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">LOURDES COLLEGE STUDENT GOVERNMENT</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="dropdown"><a href="about.html">About</a></div>
+        <a href="officersforall.html">Officers</a>
+        <a href="events.html">Events</a>
+        <a href="login.html" class="btn-login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Officers Section -->
+  <section class="officers-section">
+    <h2>Meet the Student Government Officers</h2>
+
+    <!-- President -->
+    <div class="president">
+      <img src="images/president.png" alt="President">
+      <h3>President</h3>
+      <p>Head of the Lourdes College Student Government</p>
+    </div>
+
+    <!-- Secretaries -->
+    <div class="officer-group">
+      <h3>Secretaries</h3>
+      <div class="officer-grid">
+        <div class="officer-card"><img src="images/executive_sec.png"><div class="officer-info"><h4>Executive Secretary</h4></div></div>
+        <div class="officer-card"><img src="images/social_affairs.png"><div class="officer-info"><h4>Secretary of Social Affairs</h4></div></div>
+        <div class="officer-card"><img src="images/finance.png"><div class="officer-info"><h4>Secretary of Finance</h4></div></div>
+        <div class="officer-card"><img src="images/audit.png"><div class="officer-info"><h4>Secretary of Audit</h4></div></div>
+        <div class="officer-card"><img src="images/information.png"><div class="officer-info"><h4>Secretary of Information</h4></div></div>
+      </div>
+    </div>
+
+    <!-- Commissioners -->
+    <div class="officer-group">
+      <h3>Commissioners</h3>
+      <div class="officer-grid">
+        <div class="officer-card"><img src="images/aisaccit.png"><div class="officer-info"><h4>Commissioner of AISACCIT</h4></div></div>
+        <div class="officer-card"><img src="images/allied_health.png"><div class="officer-info"><h4>Commissioner of Allied Health</h4></div></div>
+        <div class="officer-card"><img src="images/artscie.png"><div class="officer-info"><h4>Commissioner of Arts & Sciences</h4></div></div>
+        <div class="officer-card"><img src="images/bus-ed.png"><div class="officer-info"><h4>Commissioner of Business Education</h4></div></div>
+        <div class="officer-card"><img src="images/hospitality_management.png"><div class="officer-info"><h4>Commissioner of Hospitality Management</h4></div></div>
+        <div class="officer-card"><img src="images/socialwork.png"><div class="officer-info"><h4>Commissioner of Social Work</h4></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Lourdes College Student Government. All rights reserved.
+  </footer>
+
+</body>
+</html>
